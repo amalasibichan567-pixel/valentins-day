@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(#ffdde1, #ee9ca7);
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        height: 100vh;
+        text-align: center;
+        padding: 40px;
+        color: #fff;
+    }
+
+    .active {
+        display: block;
+    }
+
+    h1, h2 {
+        margin-top: 80px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        margin: 15px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    input {
+        padding: 15px;
+        width: 70%;
+        border-radius: 20px;
+        border: none;
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .heart {
+        position: absolute;
+        animation: float 6s infinite;
+        font-size: 30px;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); }
+        100% { transform: translateY(-10vh); }
+    }
+
+    .quote {
+        font-size: 22px;
+        margin-top: 30px;
+        color: #ffe5ec;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+    for(let i=0;i<20;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.animationDelay=Math.random()*5+"s";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>🌸 Hii Thakkudu 💕 🌸</h1>
+    <h2>Do you love me? 😚</h2>
+    <button onclick="nextPage(2)">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 🙄</button>
+   
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h2>What do you love most about me? 🥰</h2>
+    <input id="ans1" placeholder="say....." />
+    <br><br>
+    <button onclick="nextPage(3)">Next 💌</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+    <h2>When did you realize you love me? 💞</h2>
+    <input id="ans2" placeholder="Type here..." />
+    <br><br>
+    <button onclick="nextPage(4)">Next 💗</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+    <h2>Will you be my Valentine forever? 🌹</h2>
+    <input id="ans3" placeholder="sayy....." />
+    <br><br>
+    <button onclick="nextPage(5)">Finish 💘</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+    <h1>💖 Happy Valentine’s Day 💖</h1>
+    <h2>My Love ❤️</h2>
+    <div class="quote">
+        “Distance means nothing when someone means everything.”  
+        <br><br>
+        I may be far, but my heart is always with you 💕  
+        I love you endlessly, Thakkudu 😘
+  </div>
+
+<script>
+    function nextPage(num){
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+        document.getElementById("page"+num).classList.add("active");
+    }
+</script>
+<script>
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+</script>
+<script>
+    function saveAnswer(num) {
+        const answer = document.getElementById("ans" + num).value;
+        localStorage.setItem("valentine_answer_" + num, answer);
+    }
+</script>
+
+</body>
+</html>
